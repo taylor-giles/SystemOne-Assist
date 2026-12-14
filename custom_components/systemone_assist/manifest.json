@@ -1,0 +1,13 @@
+{
+  "domain": "systemone_assist",
+  "name": "System One Assist",
+  "codeowners": ["@taylor-giles"],
+  "config_flow": true,
+  "dependencies": ["conversation", "light", "http", "frontend", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/taylor-giles/SystemOne-Assist",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/taylor-giles/SystemOne-Assist/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

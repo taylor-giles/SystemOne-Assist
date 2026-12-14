@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "System One Assist",
+        "data": {
+          "decision_urls": "Decision model servers",
+          "decision_model": "Decision model name",
+          "decision_api_key": "Decision model API key",
+          "decision_params": "Extra request parameters",
+          "llm_urls": "LLM servers",
+          "llm_model": "LLM model name",
+          "llm_api_key": "LLM API key",
+          "history_messages": "Conversation history",
+          "prompt": "Reply style"
+        },
+        "data_description": {
+          "decision_urls": "Servers that speak the System One protocol (POST /v1/systemone), such as Laya, Kev or Jev. One URL per line, tried in order. A server that fails is skipped for a minute. Example: http://decision-host:8011",
+          "decision_model": "The model's name on the server (for Laya, the name registered in LAYA_EXTRA_MODELS). Every server in the list must serve the same model.",
+          "decision_api_key": "Optional bearer token, if the servers require one.",
+          "decision_params": "Extra fields sent with every decision request, as a JSON object. The default suits the Laya checkpoint, which needs head_max_len 384 for long option lists. Clear it for servers that reject unknown fields.",
+          "llm_urls": "OpenAI-compatible servers (llama.cpp), one URL per line, tried in order. Example: http://llm-host:8082",
+          "llm_model": "Optional; llama.cpp serves its loaded model whatever the name.",
+          "llm_api_key": "Optional bearer token.",
+          "history_messages": "How many earlier messages (yours and the assistant's) are sent to the LLM when it chats instead of controlling a device. 0 sends only the current message. Device requests never use history.",
+          "prompt": "System prompt for the LLM that writes the spoken reply. The LLM never chooses actions."
+        },
+        "description": "A conversation agent where a decision model makes every decision and an LLM only writes the reply."
+      }
+    },
+    "error": {
+      "invalid_urls": "Enter at least one http:// or https:// URL, one per line.",
+      "invalid_params": "Enter a JSON object, such as {\"max_len\": 768}, or leave it empty.",
+      "decision_unreachable": "No decision model server answered a test question for the model \"{model}\".",
+      "llm_unreachable": "No LLM server answered at /v1/models."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "System One Assist",
+        "data": {
+          "decision_urls": "Decision model servers",
+          "decision_model": "Decision model name",
+          "decision_api_key": "Decision model API key",
+          "decision_params": "Extra request parameters",
+          "llm_urls": "LLM servers",
+          "llm_model": "LLM model name",
+          "llm_api_key": "LLM API key",
+          "history_messages": "Conversation history",
+          "prompt": "Reply style"
+        },
+        "data_description": {
+          "decision_urls": "Servers that speak the System One protocol (POST /v1/systemone), such as Laya, Kev or Jev. One URL per line, tried in order. A server that fails is skipped for a minute. Example: http://decision-host:8011",
+          "decision_model": "The model's name on the server (for Laya, the name registered in LAYA_EXTRA_MODELS). Every server in the list must serve the same model.",
+          "decision_api_key": "Optional bearer token, if the servers require one.",
+          "decision_params": "Extra fields sent with every decision request, as a JSON object. The default suits the Laya checkpoint, which needs head_max_len 384 for long option lists. Clear it for servers that reject unknown fields.",
+          "llm_urls": "OpenAI-compatible servers (llama.cpp), one URL per line, tried in order. Example: http://llm-host:8082",
+          "llm_model": "Optional; llama.cpp serves its loaded model whatever the name.",
+          "llm_api_key": "Optional bearer token.",
+          "history_messages": "How many earlier messages (yours and the assistant's) are sent to the LLM when it chats instead of controlling a device. 0 sends only the current message. Device requests never use history.",
+          "prompt": "System prompt for the LLM that writes the spoken reply. The LLM never chooses actions."
+        }
+      }
+    },
+    "error": {
+      "invalid_urls": "Enter at least one http:// or https:// URL, one per line.",
+      "invalid_params": "Enter a JSON object, such as {\"max_len\": 768}, or leave it empty.",
+      "decision_unreachable": "No decision model server answered a test question for the model \"{model}\".",
+      "llm_unreachable": "No LLM server answered at /v1/models."
+    }
+  }
+}

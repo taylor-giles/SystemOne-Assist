@@ -1,0 +1,23 @@
+# secrets
+.env
+
+# private home data (HA snapshot)
+data/
+
+# everything model-specific (Laya training, evaluation, benchmarks, serving scripts) stays local for now
+training/
+bench/
+tools/
+tests/eval_http.py
+
+# local environments, model caches, vendored upstream repos, logs
+.venv-ha/
+bench/venv*/
+bench/hf/
+vendor/
+*.log
+__pycache__/
+.pytest_cache/
+
+# local dev Home Assistant (tests/dev_ha.py)
+.dev-ha/
